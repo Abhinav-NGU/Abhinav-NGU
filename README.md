@@ -118,9 +118,9 @@ The longer-term direction is a personal AI system that can understand natural re
   <img width="90%" src="https://streak-stats.demolab.com?user=Abhinav-NGU&theme=tokyonight&hide_border=true&background=0D1117&ring=38BDF8&fire=38BDF8&currStreakLabel=38BDF8" alt="GitHub contribution streak" />
 </div>
 
-<div align="center">
+<!-- <div align="center">
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=Abhinav-NGU&bg_color=0D1117&color=C9D1D9&line=38BDF8&point=FFFFFF&area=true&hide_border=true" width="100%" alt="GitHub contribution activity" />
-</div>
+</div> -->
 
 ---
 
