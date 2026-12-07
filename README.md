@@ -78,6 +78,11 @@ My work and experiments span full-stack application development, backend systems
 
 ### OmniGraph — GraphRAG & Agentic Knowledge Exploration
 
+<div align="center">
+  <img src="assets/omnigraph-activity.svg" width="100%" alt="OmniGraph weekly commit activity for the last 52 weeks" />
+</div>
+
+
 An experimental AI platform combining graph-based knowledge representation, vector retrieval, and agent orchestration.
 
 | Layer | Technologies |
