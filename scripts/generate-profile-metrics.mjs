@@ -129,10 +129,43 @@ const omniBody = `
 <text x="28" y="250" fill="#94A3B8" font-family="Inter,Arial,sans-serif" font-size="11">GraphRAG · Neo4j · Qdrant · Ollama · LangGraph · FastAPI</text>`;
 const omniSvg = shell(680, 275, "OMNIGRAPH / PROJECT SNAPSHOT", omniBody);
 
+const activityResponse = await fetch("https://api.github.com/repos/Abhinav-NGU/Omni-Graph/stats/commit_activity", {
+  headers: {
+    Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "Abhinav-NGU-profile-metrics"
+  }
+});
+let weeklyActivity = [];
+if (activityResponse.status === 200) {
+  weeklyActivity = await activityResponse.json();
+} else if (activityResponse.status === 202) {
+  console.log("GitHub is calculating OmniGraph commit activity; graph will populate on a later refresh.");
+} else {
+  console.log("OmniGraph activity endpoint unavailable:", activityResponse.status);
+}
+const values = Array.isArray(weeklyActivity) ? weeklyActivity.slice(-52).map(w => Number(w.total || 0)) : [];
+const maxActivity = Math.max(1, ...values);
+const chartX = 38, chartY = 91, chartW = 604, chartH = 112;
+const points = values.map((value, index) => {
+  const x = chartX + (values.length <= 1 ? chartW : index * chartW / (values.length - 1));
+  const y = chartY + chartH - (value / maxActivity) * chartH;
+  return [x, y];
+});
+const line = points.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+const area = points.length ? `${line} L ${points[points.length - 1][0].toFixed(1)} ${(chartY + chartH).toFixed(1)} L ${points[0][0].toFixed(1)} ${(chartY + chartH).toFixed(1)} Z` : "";
+const activityBody = `
+<g stroke="#263449" stroke-width="1"><line x1="${chartX}" y1="${chartY}" x2="${chartX + chartW}" y2="${chartY}"/><line x1="${chartX}" y1="${chartY + chartH/2}" x2="${chartX + chartW}" y2="${chartY + chartH/2}"/><line x1="${chartX}" y1="${chartY + chartH}" x2="${chartX + chartW}" y2="${chartY + chartH}"/></g>
+${points.length ? `<path d="${area}" fill="#38BDF8" opacity=".12"/><path d="${line}" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : `<text x="340" y="150" fill="#94A3B8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13">Activity data is being prepared by GitHub. Check again on the next refresh.</text>`}
+<text x="28" y="245" fill="#64748B" font-family="Inter,Arial,sans-serif" font-size="10">Weekly commits · last 52 weeks · ${fmt(values.reduce((sum, value) => sum + value, 0))} commits in returned activity</text>`;
+const activitySvg = shell(680, 275, "OMNIGRAPH / COMMIT ACTIVITY", activityBody);
+
 await mkdir("assets", { recursive: true });
 await Promise.all([
   writeFile("assets/github-stats.svg", statsSvg),
   writeFile("assets/top-languages.svg", languagesSvg),
-  writeFile("assets/omnigraph-card.svg", omniSvg)
+  writeFile("assets/omnigraph-card.svg", omniSvg),
+  writeFile("assets/omnigraph-activity.svg", activitySvg)
 ]);
-console.log("Generated profile metrics:", { repositories: repos.length, languages: languageRows.length, commits: totalCommits, omniGraphStars: omni.stargazerCount });
+console.log("Generated profile metrics:", { repositories: repos.length, languages: languageRows.length, commitsLast12Months: totalCommits, omniGraphStars: omni.stargazerCount, omniGraphWeeklyPoints: values.length });
