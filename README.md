@@ -72,7 +72,7 @@ My work and experiments span full-stack application development, backend systems
 
 <div align="center">
   <a href="https://github.com/Abhinav-NGU/Omni-Graph">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Abhinav-NGU&repo=Omni-Graph&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8" alt="OmniGraph repository card" />
+    <img src="assets/omnigraph-card.svg" width="100%" alt="OmniGraph live repository snapshot" />
   </a>
 </div>
 
@@ -121,8 +121,8 @@ An experimental AI platform combining graph-based knowledge representation, vect
 ## ◈ GitHub Analytics
 
 <div align="center">
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=Abhinav-NGU&show_icons=true&include_all_commits=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8&ring_color=38BDF8" alt="GitHub statistics" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Abhinav-NGU&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8" alt="Most used languages" />
+  <img height="175" src="assets/github-stats.svg" alt="GitHub statistics" />
+  <img height="175" src="assets/top-languages.svg" alt="Most used languages" />
 </div>
 
 <div align="center">
