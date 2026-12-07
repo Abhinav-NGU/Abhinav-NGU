@@ -38,13 +38,13 @@ My approach is to combine hands-on implementation with architectural thinking �
 
 ## ◈ Current Build — OmniGraph
 
-<div align="center">
+<!-- <div align="center">
   <a href="https://github.com/Abhinav-NGU/Omni-Graph">
     <img src="assets/omnigraph-card.svg" width="100%" alt="OmniGraph repository snapshot" />
   </a>
   <br/>
   <img src="assets/omnigraph-activity.svg" width="100%" alt="OmniGraph weekly commit activity for the last 52 weeks" />
-</div>
+</div> -->
 
 **[OmniGraph — GraphRAG & Agentic Knowledge Exploration ↗](https://github.com/Abhinav-NGU/Omni-Graph)**
 
