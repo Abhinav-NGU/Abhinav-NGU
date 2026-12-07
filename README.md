@@ -28,7 +28,7 @@
 
 ## ◈ About
 
-I'm an Associate Software Engineer interested in the space where solid software engineering meets applied AI.
+I'm a Software Engineer interested in the space where solid software engineering meets applied AI.
 
 My work and experiments span full-stack application development, backend systems, APIs, AI-powered workflows, and knowledge retrieval. I enjoy understanding a problem end to end, connecting the right pieces, and turning ideas into working systems.
 
